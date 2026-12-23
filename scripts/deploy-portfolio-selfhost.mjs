@@ -45,7 +45,9 @@ try {
   );
 
   chmodSync(DEPLOY_ENV_FILE, 0o600);
-  run("pnpm", ["deploy:selfhost", "--yes"]);
+  // Extra args pass through, e.g. `pnpm deploy:portfolio --profile env` to use
+  // CLOUDFLARE_API_KEY/EMAIL/ACCOUNT_ID from `keys` when the OAuth login lapses.
+  run("pnpm", ["deploy:selfhost", "--yes", ...process.argv.slice(2)]);
 } finally {
   rmSync(DEPLOY_ENV_FILE, { force: true });
 }
